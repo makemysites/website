@@ -1,84 +1,30 @@
-import type { Metadata } from 'next';
-import './globals.css';
-import ScrollProgress from '@/components/layout/ScrollProgress';
-import FloatingWhatsApp from '@/components/layout/FloatingWhatsApp';
-
+import type { Metadata, Viewport } from "next";
+import type { ReactNode } from "react";
+import { origin, pageMeta } from "@/lib/studio";
 export const metadata: Metadata = {
-  title: 'Clinic & Doctor Website Developer in Hyderabad | MakeMySites.in',
-  description:
-    'Professional websites for doctors and clinics in Hyderabad. 72-hour delivery, mobile-first, SEO-optimized. Starting at ₹15,000. Get a free demo today.',
-  keywords:
-    'web developer hyderabad, doctor website hyderabad, clinic website, freelance developer telangana, clinic website developer, doctor website design',
-  openGraph: {
-    title: "MakeMySites.in — Hyderabad's Clinic Website Specialist",
-    description:
-      '72-hour clinic websites built to rank on Google and convert patients. Based in Hyderabad.',
-    url: 'https://www.makemysites.in',
-    siteName: 'MakeMySites.in',
-    locale: 'en_IN',
-    type: 'website',
-  },
-  twitter: { card: 'summary_large_image' },
-  alternates: { canonical: 'https://www.makemysites.in' },
-  icons: {
-    icon: '/favicon.ico',
-    apple: '/apple-touch-icon.png',
-  },
+  metadataBase: new URL(origin),
+  ...pageMeta(
+    "MakeMySites | Business websites by Abhinay Kumar",
+    "Independent web design in Hyderabad. See two client sites and create a website brief for your business.",
+    "/",
+  ),
+  icons: { icon: "/press-assets/studio-mark.png" },
 };
-
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const viewport: Viewport = { themeColor: "#f8f8f2" };
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en-IN">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
+          rel="preload"
+          as="font"
+          type="font/woff"
           crossOrigin="anonymous"
+          href="/press-assets/fonts/studio-bold.woff"
         />
-        <link rel="preconnect" href="https://api.fontshare.com" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'LocalBusiness',
-              name: 'MakeMySites.in',
-              description:
-                'Professional website development for doctors and clinics in Hyderabad',
-              url: 'https://www.makemysites.in',
-              telephone: '+91-8074782997',
-              address: {
-                '@type': 'PostalAddress',
-                addressLocality: 'Hyderabad',
-                addressRegion: 'Telangana',
-                addressCountry: 'IN',
-              },
-              founder: {
-                '@type': 'Person',
-                name: 'Abhinay Kumar',
-              },
-              priceRange: '₹₹',
-              serviceType: 'Web Development',
-            }),
-          }}
-        />
+        <link rel="stylesheet" href="/press-assets/studio.css" />
       </head>
-      <body className="bg-base text-text-primary font-sans antialiased">
-        <a
-          href="#main-content"
-          className="skip-to-content"
-        >
-          Skip to content
-        </a>
-        <ScrollProgress />
-        {children}
-        <FloatingWhatsApp />
-      </body>
+      <body id="top">{children}</body>
     </html>
   );
 }
