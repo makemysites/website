@@ -41,8 +41,8 @@ export function MobileMenu() {
         }}
       >
         <a href="/#work">Client work</a>
-        <a href="/#studio">Studio</a>
-        <a href="/brief">Brief printer</a>
+        <a href="/#studio">How I work</a>
+        <a href="/brief">Website planner</a>
         <a href="/#contact">Get in touch</a>
       </nav>
     </details>

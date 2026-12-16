@@ -15,21 +15,6 @@ function Brand() {
     </a>
   );
 }
-export function Eyeline({ children }: { children: ReactNode }) {
-  return (
-    <p className="eyeline">
-      <span className="hair" aria-hidden="true" />
-      {children}
-    </p>
-  );
-}
-export function PrinterIcon() {
-  return (
-    <span className="print-icon" aria-hidden="true">
-      <i />
-    </span>
-  );
-}
 export function Faq({
   question,
   children,
@@ -92,17 +77,20 @@ export function ProjectFrame({
   eager?: boolean;
 }) {
   return (
-    <div className="browser-sheet">
-      <div className="chrome" aria-hidden="true">
-        <i />
-        {project.domain}
+    <div className="project-pair">
+      <div className="browser-sheet">
+        <Picture name={project.img} alt={project.alt} sizes={sizes} eager={eager} />
       </div>
-      <Picture
-        name={project.img}
-        alt={project.alt}
-        sizes={sizes}
-        eager={eager}
-      />
+      <div className="phone-sheet">
+        <img
+          src={project.mobileImage}
+          alt={project.mobileAlt}
+          width={project.mobileWidth}
+          height={project.mobileHeight}
+          loading={eager ? "eager" : "lazy"}
+          decoding="async"
+        />
+      </div>
     </div>
   );
 }
@@ -123,8 +111,8 @@ export function StudioFrame({
           <Brand />
           <nav className="desk-nav" aria-label="Main">
             <a href="/#work">Client work</a>
-            <a href="/#studio">Studio</a>
-            <a href="/brief">Brief printer</a>
+            <a href="/#studio">How I work</a>
+            <a href="/brief">Website planner</a>
           </nav>
           <a className="head-contact" href="/#contact">
             Get in touch
@@ -137,17 +125,12 @@ export function StudioFrame({
         <div className="wrap">
           <div className="footer-main">
             <div>
-              <p className="eyeline">Start a conversation</p>
-              <h2>
-                Send me what
-                <br />
-                you <em>have.</em>
-              </h2>
+              <h2>What should your website do?</h2>
             </div>
             <div className="footer-actions">
               <p>
-                A business name, an old website or a half-finished prototype is
-                enough to start.
+                Tell me what you sell and what you want customers to do next.
+                If you already have a site or prototype, send the link too.
               </p>
               <div className="actions">
                 <a className="button paper-btn" href={contact}>

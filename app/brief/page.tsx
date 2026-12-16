@@ -1,8 +1,8 @@
-import { Eyeline, StudioFrame } from "@/components/studio/Studio";
+import { StudioFrame } from "@/components/studio/Studio";
 import { BriefPrinter } from "@/components/studio/BriefPrinter";
 import { pageMeta, contact, email } from "@/lib/studio";
 export const metadata = pageMeta(
-  "The brief printer | MakeMySites",
+  "Website planner | MakeMySites",
   "Make a one-page website brief around your customers. Print, download or share the result.",
   "/brief",
 );
@@ -11,21 +11,18 @@ export default function Brief() {
     <StudioFrame kind="printer-page">
       <main id="main-content" className="wrap brief-main">
         <a className="back" href="/">
-          Back to the studio
+          Back to MakeMySites
         </a>
         <div className="brief-title">
-          <Eyeline>Plan your website</Eyeline>
-          <h1>
-            The brief <em>printer.</em>
-          </h1>
+          <h1>Plan your website.</h1>
           <p>
-            Choose a starting point and a customer action. Take the one-page
-            plan with you, or use it to start a conversation with me.
+            Answer two questions for a one-page plan. You’ll see what customers
+            will do on your site and what to prepare before building it.
           </p>
         </div>
         <noscript>
           <p className="no-script">
-            The printer uses JavaScript. You can describe your project on{" "}
+            The planner uses JavaScript. You can describe your project on{" "}
             <a href={contact}>WhatsApp</a> or{" "}
             <a href={"mailto:" + email}>email</a>.
           </p>

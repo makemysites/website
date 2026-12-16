@@ -19,7 +19,7 @@ function ChoiceGroup<T extends string>({
   return (
     <fieldset>
       <legend>{title}</legend>
-      <div className="choices">
+      <div className={"choices choices-" + name}>
         {(Object.keys(options) as T[]).map((key) => (
           <label className="choice" key={key}>
             <input
@@ -44,24 +44,27 @@ export function BriefPrinter() {
   const [site, setSite] = useState("");
   const [error, setError] = useState(false);
   const [status, setStatus] = useState("");
+  const [reviewed, setReviewed] = useState(false);
   const sheet = useRef<HTMLElement>(null);
+  const form = useRef<HTMLFormElement>(null);
+  const details = useRef<HTMLDetailsElement>(null);
   const urlField = useRef<HTMLInputElement>(null);
   const current = goals[goal];
   const starting = stages[stage];
-  const title = business.trim() || "Your business";
+  const title = business.trim() || "Your website plan";
   const siteUrl = stage === "first" ? "" : normalizeSite(site);
   const text = [
-    "Website project brief",
+    "Website project plan",
     title,
     "",
     "Starting point: " + starting.label,
     "Customer action: " + current.label,
     ...(siteUrl ? ["Existing link: " + siteUrl] : []),
     "",
-    "Suggested page flow",
+    "What your customer will do",
     ...current.flow.map((v, i) => i + 1 + ". " + v),
     "",
-    "One design decision",
+    "How to design for it",
     current.decision,
     "",
     "What to bring",
@@ -75,34 +78,46 @@ export function BriefPrinter() {
   function validate() {
     if (siteUrl !== null) return true;
     setError(true);
+    if (details.current) details.current.open = true;
     urlField.current?.focus();
     return false;
   }
   function review(e: FormEvent) {
     e.preventDefault();
     if (!validate()) return;
-    const receipt = sheet.current;
-    if (!receipt) return;
-    const reduce = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    receipt.focus({ preventScroll: true });
-    receipt.scrollIntoView({
-      block: "start",
-      behavior: reduce ? "auto" : "smooth",
+    setReviewed(true);
+    requestAnimationFrame(() => {
+      const receipt = sheet.current;
+      if (!receipt) return;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      receipt.focus({ preventScroll: true });
+      receipt.parentElement?.scrollIntoView({
+        block: "start",
+        behavior: reduce ? "auto" : "smooth",
+      });
+      if (!reduce) {
+        receipt.animate?.(
+          [{ transform: "translateY(-7px)" }, { transform: "translateY(0)" }],
+          { duration: 240, easing: "ease-out" },
+        );
+      }
     });
-    if (!reduce)
-      receipt.animate?.(
-        [{ transform: "translateY(-7px)" }, { transform: "translateY(0)" }],
-        { duration: 240, easing: "ease-out" },
-      );
-    setStatus("Your brief is ready to print, download or share.");
+    setStatus("Your plan is ready to save or share.");
+  }
+  function editAnswers() {
+    setReviewed(false);
+    setStatus("");
+    const selected = form.current?.querySelector<HTMLInputElement>(
+      'input[name="stage"]:checked',
+    );
+    selected?.focus({ preventScroll: true });
+    form.current?.scrollIntoView({ block: "start" });
   }
   async function copy() {
     if (!validate()) return;
     try {
       await navigator.clipboard.writeText(text);
-      setStatus("Brief copied.");
+      setStatus("Plan copied.");
     } catch {
       const node = sheet.current;
       const selection = window.getSelection();
@@ -113,7 +128,7 @@ export function BriefPrinter() {
         selection.addRange(range);
       }
       setStatus(
-        "Brief selected. Use your device’s copy command or choose Download text.",
+        "Plan selected. Use your device’s copy command or choose Download text.",
       );
     }
   }
@@ -132,25 +147,11 @@ export function BriefPrinter() {
     setStatus("Text download started.");
   }
   return (
-    <div className="workspace">
-      <form id="brief-form" onSubmit={review} onChange={() => setStatus("")}>
-        <div className="field">
-          <label htmlFor="business">
-            Business name <small>(optional)</small>
-          </label>
-          <input
-            type="text"
-            id="business"
-            value={business}
-            onChange={(e) => setBusiness(e.target.value)}
-            maxLength={72}
-            autoComplete="organization"
-            placeholder="Your business name"
-          />
-        </div>
+    <div className="workspace" data-reviewed={reviewed}>
+      <form ref={form} id="brief-form" onSubmit={review} onChange={() => setStatus("")}>
         <ChoiceGroup
           name="stage"
-          title="Where are you starting?"
+          title="What do you need?"
           options={stages}
           value={stage}
           onChange={(s) => {
@@ -158,53 +159,74 @@ export function BriefPrinter() {
             setError(false);
           }}
         />
-        {stage !== "first" && (
-          <div className="field">
-            <label htmlFor="site">
-              Current site or preview <small>(optional)</small>
-            </label>
-            <input
-              id="site"
-              ref={urlField}
-              type="text"
-              inputMode="url"
-              maxLength={260}
-              autoComplete="url"
-              autoCapitalize="none"
-              placeholder="yourbusiness.in"
-              value={site}
-              onChange={(e) => {
-                setSite(e.target.value);
-                setError(false);
-              }}
-              aria-invalid={error || undefined}
-              aria-describedby={error ? "site-error" : undefined}
-            />
-            {error && (
-              <p id="site-error" className="error" role="alert">
-                Enter a web address such as yourbusiness.in.
-              </p>
-            )}
-          </div>
-        )}
         <ChoiceGroup
           name="goal"
-          title="What should a visitor do?"
+          title="What should customers do?"
           options={goals}
           value={goal}
           onChange={setGoal}
         />
+        <details className="optional-details" ref={details}>
+          <summary>
+            {stage === "first" ? "Add your business name" : "Add a name or website link"}
+            <small> (optional)</small>
+          </summary>
+          <div className="field">
+            <label htmlFor="business">Business name</label>
+            <input
+              type="text"
+              id="business"
+              value={business}
+              onChange={(e) => setBusiness(e.target.value)}
+              maxLength={72}
+              autoComplete="organization"
+            />
+          </div>
+          {stage !== "first" && (
+            <div className="field">
+              <label htmlFor="site">Current site or preview</label>
+              <input
+                id="site"
+                ref={urlField}
+                type="text"
+                inputMode="url"
+                maxLength={260}
+                autoComplete="url"
+                autoCapitalize="none"
+                placeholder="yourbusiness.in"
+                value={site}
+                onChange={(e) => {
+                  setSite(e.target.value);
+                  setError(false);
+                }}
+                aria-invalid={error || undefined}
+                aria-describedby={error ? "site-error" : undefined}
+              />
+              {error && (
+                <p id="site-error" className="error" role="alert">
+                  Enter a web address such as yourbusiness.in, or leave this blank.
+                </p>
+              )}
+            </div>
+          )}
+        </details>
         <button className="button blue-btn" type="submit">
           <span className="print-icon" aria-hidden="true">
             <i />
           </span>
-          Review my brief
+          See my website plan
         </button>
         <p className="privacy">
-          Your choices stay on this page until you choose to share them.
+          Your answers stay here until you choose to share them.
         </p>
       </form>
       <div className="press-bed">
+        <div className="preview-tools">
+          <span>{reviewed ? "Your plan" : "Live preview"}</span>
+          <button type="button" className="text-link" onClick={editAnswers}>
+            Edit my answers
+          </button>
+        </div>
         <div className="slot" aria-hidden="true" />
         <article
           className="receipt"
@@ -219,7 +241,7 @@ export function BriefPrinter() {
               <i />
             </span>
           </div>
-          <p className="receipt-label">Website project brief</p>
+          <p className="receipt-label">Website project plan</p>
           <h2 id="r-title">{title}</h2>
           <dl>
             <div>
@@ -237,13 +259,13 @@ export function BriefPrinter() {
               </div>
             )}
           </dl>
-          <h3>Suggested page flow</h3>
+          <h3>What your customer will do</h3>
           <ol>
             {current.flow.map((line) => (
               <li key={line}>{line}</li>
             ))}
           </ol>
-          <h3>One design decision</h3>
+          <h3>How to design for it</h3>
           <p>{current.decision}</p>
           <h3>What to bring</h3>
           <p>{starting.bring}</p>

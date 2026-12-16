@@ -2,7 +2,7 @@
 
 ## Art direction
 
-The homepage is the page someone opens immediately after a personal introduction. The two-line question “Send me your website.” is big enough to read at arm’s length. On the right, an orange printer is feeding out a little website sketch. Pressing the photo opens a project brief. On a phone, show Abhinay’s name, the main action and two real clients before the image.
+The homepage is the page someone opens after a personal introduction. “I build websites you can pass on.” identifies the service and the referral behind the visit. The hero offers a direct WhatsApp conversation and a link to real client work. Its orange printer opens a two-question website planner. On phones, the printer becomes a compact illustrated link.
 
 ## Palette and type
 
@@ -22,13 +22,13 @@ Use self-hosted DM Sans at 400 and 700. Cormorant Garamond Bold Italic gives one
 
 | Surface | Copy and content | Action |
 | --- | --- | --- |
-| Header | MakeMySites wordmark, Client work, Studio, Brief printer, Get in touch | Jump directly to work, a plan or the person |
-| Hero | The question, Abhinay’s introduction, orange printer and the two client names | Make my brief or See client work |
-| Work | “Two sites, two jobs.” An actual screenshot and a sentence describing the customer’s task | Open each case and try the live customer journey |
+| Header | MakeMySites wordmark, Client work, How I work, Website planner, Get in touch | Jump directly to work, a plan or the person |
+| Hero | The offer, Abhinay’s introduction and the orange printer | WhatsApp Abhinay, see client work or open the planner |
+| Work | Actual desktop and mobile screenshots of each client site, with the customer’s task | Open each case and try the live customer journey |
 | Studio | “You’ll work directly with me.” A short signed introduction and four questions | Check scope, costs, takeover and ownership |
-| Footer | “Send me what you have.” Email and WhatsApp | Start with a name, an old site or a prototype |
-| Brief printer | A short form and a paper receipt. Use a vertical arrangement on mobile. | Review, copy, take a text download, print or share |
-| Client case | One decision, its screenshot and a three-step walkthrough | Try the real website and inspect the result |
+| Footer | “What should your website do?” Email and WhatsApp | Start with a name, an old site or a prototype |
+| Website planner | Two questions, optional details and a paper receipt. Show the result on request on phones. | Review, edit answers, copy, download, print or share |
+| Client case | One decision, a full-size mobile screenshot link and a three-step walkthrough | Try the real website and inspect the result |
 
 Use a short press movement once, when the visitor reviews their brief. Respect reduced motion. Print only the receipt. Keep links and keyboard focus visible. Recheck 320px, 390px and a desktop width after typography changes.
 

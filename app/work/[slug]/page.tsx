@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import {
-  Eyeline,
   Faq,
   Picture,
   ProjectFrame,
@@ -37,11 +36,11 @@ export default function WorkPage({ params }: Route) {
           </a>
           <div className="case-head">
             <div>
-              <Eyeline>{p.sector}</Eyeline>
               <h1>
                 {p.name}
                 <span className="dot">.</span>
               </h1>
+              <p className="case-sector">{p.sector}</p>
             </div>
             <div>
               <p>{p.summary}</p>
@@ -57,19 +56,21 @@ export default function WorkPage({ params }: Route) {
               eager
             />
           </figure>
+          <a className="text-link full-screenshot" href={p.mobileImage}>
+            Open full mobile screenshot
+          </a>
         </section>
         <section className="wrap case-story">
           <div>
-            <Eyeline>A design decision</Eyeline>
             <h2>{p.decision}</h2>
             <p>{p.story}</p>
           </div>
           <div className="case-steps">
-            <Eyeline>Try the live journey</Eyeline>
+            <h3 className="journey-title">Try it on {p.name}</h3>
             <ol>
               {p.steps.map(([title, body]) => (
                 <li key={title}>
-                  <h3>{title}</h3>
+                  <strong>{title}</strong>
                   <p>{body}</p>
                 </li>
               ))}
@@ -99,7 +100,7 @@ export default function WorkPage({ params }: Route) {
               Explore {other.name}
             </a>
             <a className="text-link" href="/brief">
-              Make my own brief
+              Plan my website
             </a>
           </div>
         </div>
