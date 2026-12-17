@@ -8,7 +8,7 @@ The homepage is the page someone opens after a personal introduction. “I build
 
 | Token | Value | Use |
 | --- | --- | --- |
-| Paper | `#F8F8F2` | Main canvas |
+| Paper | `#F5F7FA` | Cool paper behind the ultramarine ink and lilac printer |
 | Ink | `#191922` | Headings and contact button |
 | Ultramarine | `#2939C5` | Main action, selected word, focus and footer |
 | Muted ink | `#51535C` | Supporting copy |

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   ),
   icons: { icon: "/press-assets/studio-mark.png" },
 };
-export const viewport: Viewport = { themeColor: "#f8f8f2" };
+export const viewport: Viewport = { themeColor: "#f5f7fa" };
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en-IN">

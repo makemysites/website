@@ -101,6 +101,7 @@ export function StudioFrame({
   kind: string;
   children: ReactNode;
 }) {
+  const onPlanner = kind === "printer-page";
   return (
     <div className={kind}>
       <a className="skip" href="#main-content">
@@ -112,12 +113,14 @@ export function StudioFrame({
           <nav className="desk-nav" aria-label="Main">
             <a href="/#work">Client work</a>
             <a href="/#studio">How I work</a>
-            <a href="/brief">Website planner</a>
+            <a href={onPlanner ? "#main-content" : "/brief"} aria-current={onPlanner ? "page" : undefined}>
+              Website planner
+            </a>
           </nav>
-          <a className="head-contact" href="/#contact">
+          <a className="head-contact" href="#contact">
             Get in touch
           </a>
-          <MobileMenu />
+          <MobileMenu onPlanner={onPlanner} />
         </div>
       </header>
       {children}

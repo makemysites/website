@@ -18,7 +18,7 @@
   font-display: swap;
 }
 :root {
-  --paper: #f8f8f2;
+  --paper: #f5f7fa;
   --ink: #191922;
   --blue: #2939c5;
   --deep: #1829a1;
@@ -195,6 +195,8 @@ header {
   letter-spacing: -0.022em;
 }
 .desk-nav a:hover,
+.desk-nav a[aria-current="page"],
+.mobile-nav a[aria-current="page"],
 .text-link:hover,
 .back:hover,
 .work-card a:hover h3,
@@ -422,9 +424,9 @@ header {
   background: var(--deep);
 }
 .work-section {
-  padding-block: clamp(3.3rem, 5.4vw, 5.6rem);
+  padding: 4.5rem 0;
   border-block: 1px solid var(--rule);
-  background: #fffefa;
+  background: #fff;
 }
 .section-head {
   margin-bottom: clamp(1.25rem, 3vw, 2.5rem);
@@ -652,6 +654,9 @@ footer .footer-base a:hover {
   font-size: 0.875rem;
 }
 .footer-base > a:last-child {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   margin-left: auto;
   text-decoration: underline;
   text-underline-offset: 0.25em;
@@ -1082,6 +1087,9 @@ legend {
   }
 }
 @media screen and (max-width: 780px) {
+  .work-section {
+    padding: 2.65rem 0;
+  }
   .header-row {
     min-height: 4.4rem;
     gap: 1.25rem;
