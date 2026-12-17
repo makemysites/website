@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
-export function MobileMenu() {
+export function MobileMenu({ onPlanner }: { onPlanner: boolean }) {
   const ref = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
     const menu = ref.current;
@@ -41,9 +41,11 @@ export function MobileMenu() {
         }}
       >
         <a href="/#work">Client work</a>
-        <a href="/#studio">Studio</a>
-        <a href="/brief">Brief printer</a>
-        <a href="/#contact">Get in touch</a>
+        <a href="/#studio">How I work</a>
+        <a href={onPlanner ? "#main-content" : "/brief"} aria-current={onPlanner ? "page" : undefined}>
+          Website planner
+        </a>
+        <a href="#contact">Get in touch</a>
       </nav>
     </details>
   );

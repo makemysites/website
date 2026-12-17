@@ -1,16 +1,16 @@
 export const stages = {
   first: {
-    label: "My first site",
+    label: "Build my first site",
     bring:
       "A short description of the business, the services or products you offer, and a few photos customers can recognise.",
   },
   redesign: {
-    label: "A redesign",
+    label: "Redesign my site",
     bring:
       "The current website, a page customers find confusing, and a list of content or URLs that need to carry over.",
   },
   existing: {
-    label: "An existing build",
+    label: "Finish a site in progress",
     bring:
       "A preview of the current build, the stack if you know it, and the features that still need finishing. We can discuss repository access separately.",
   },

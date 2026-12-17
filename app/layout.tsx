@@ -5,12 +5,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(origin),
   ...pageMeta(
     "MakeMySites | Business websites by Abhinay Kumar",
-    "Independent web design in Hyderabad. See two client sites and create a website brief for your business.",
+    "Abhinay Kumar builds first websites, redesigns existing sites and finishes prototypes. Explore his client work, plan a website or reach him on WhatsApp.",
     "/",
   ),
   icons: { icon: "/press-assets/studio-mark.png" },
 };
-export const viewport: Viewport = { themeColor: "#f8f8f2" };
+export const viewport: Viewport = { themeColor: "#f5f7fa" };
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en-IN">

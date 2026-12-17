@@ -1,12 +1,11 @@
 import {
-  Eyeline,
   Faq,
   Picture,
-  PrinterIcon,
   ProjectFrame,
   StudioFrame,
 } from "@/components/studio/Studio";
-import { projects } from "@/lib/studio";
+import { ArrowRight } from "lucide-react";
+import { contact, projects } from "@/lib/studio";
 const questions = [
   [
     "I’m starting from zero. What should I send?",
@@ -18,11 +17,11 @@ const questions = [
   ],
   [
     "What will the project cost?",
-    "Once we agree on pages and features, I’ll quote the design and build. You’ll also see the domain and hosting renewals and any optional support.",
+    "I’ll quote the pages and features we agree on. You’ll see the build price separately from the ongoing cost of your web address, hosting and any support you choose.",
   ],
   [
-    "What happens at handover?",
-    "We agree on source files, account access and editing instructions up front. Before launch we try the site on your phone and test the customer enquiry route.",
+    "Who owns the site after launch?",
+    "We agree on ownership, source files and account access before work starts. At handover you’ll know where the site lives, which accounts you control and how to make edits.",
   ],
 ];
 export default function Home() {
@@ -31,53 +30,44 @@ export default function Home() {
       <main id="main-content">
         <section className="wrap hero">
           <div className="hero-copy">
-            <Eyeline>Independent web design · Hyderabad</Eyeline>
             <h1>
-              <span>“Send me</span>{" "}
-              <span>
-                your <em>website.</em>”
-              </span>
+              I build websites <span>you can <em>pass on.</em></span>
             </h1>
             <p className="hero-intro">
-              I’m Abhinay Kumar. I build websites that help your next customer
-              choose a service, book a time or get in touch.
+              I’m Abhinay Kumar, an independent web designer in Hyderabad.
+              I can build your first website, redesign the one you have, or
+              finish a prototype you’ve started.
             </p>
             <div className="actions">
-              <a className="button blue-btn" href="/brief">
-                <PrinterIcon />
-                Make my brief
+              <a className="button blue-btn" href={contact}>
+                WhatsApp Abhinay
               </a>
               <a className="text-link" href="#work">
                 See client work
               </a>
-            </div>
-            <div className="proof-links">
-              <span>Sites I’ve built</span>
-              <a href="/work/victor-mobility">Victor Mobility</a>
-              <b aria-hidden="true">/</b>
-              <a href="/work/taxccounts">TAXCCOUNTS</a>
             </div>
           </div>
           <figure className="hero-art">
             <a
               className="machine"
               href="/brief"
-              aria-label="Try the website brief printer"
+              aria-labelledby="planner-link-title"
+              aria-describedby="planner-link-description"
             >
               <span className="machine-picture">
                 <Picture
                   name="brief-printer"
-                  alt="An orange printer feeds out a paper sketch of a homepage."
-                  sizes="(max-width:780px) 94vw,(max-width:1440px) 48vw,640px"
+                  alt=""
+                  sizes="(max-width:780px) 34vw,(max-width:1440px) 45vw,640px"
                   eager
                 />
               </span>
               <span className="machine-caption">
-                <strong>
-                  <PrinterIcon />
-                  The brief printer
-                </strong>
-                <span>Press the blue button</span>
+                <span className="planner-description">
+                  <strong id="planner-link-title">Plan your website</strong>
+                  <span id="planner-link-description">Two questions. A one-page plan to keep.</span>
+                </span>
+                <ArrowRight className="planner-arrow" size={22} aria-hidden="true" />
               </span>
             </a>
           </figure>
@@ -85,21 +75,12 @@ export default function Home() {
         <section id="work" className="work-section">
           <div className="wrap">
             <div className="section-head">
-              <div>
-                <Eyeline>Client work</Eyeline>
-                <h2>
-                  Two sites, <em>two jobs.</em>
-                </h2>
-              </div>
-              <p>
-                A transport buyer needs a vehicle. A business owner needs tax
-                advice. Each site starts with a different question.
-              </p>
+              <h2>Client work</h2>
             </div>
             <div className="work-grid">
               {projects.map((p) => (
                 <article key={p.slug} className={"work-card " + p.theme}>
-                  <a href={"/work/" + p.slug}>
+                  <a href={"/work/" + p.slug} aria-labelledby={"title-" + p.slug} aria-describedby={"job-" + p.slug}>
                     <div className="work-mount">
                       <ProjectFrame
                         project={p}
@@ -109,10 +90,10 @@ export default function Home() {
                     <div className="work-caption">
                       <div>
                         <p className="kind">{p.sector}</p>
-                        <h3>{p.name}</h3>
-                        <p>{p.pitch}</p>
+                        <h3 id={"title-" + p.slug}>{p.name}</h3>
+                        <p id={"job-" + p.slug}>{p.pitch}</p>
                       </div>
-                      <span className="work-verb">View project</span>
+                      <ArrowRight className="work-arrow" size={24} aria-hidden="true" />
                     </div>
                   </a>
                 </article>
@@ -122,16 +103,11 @@ export default function Home() {
         </section>
         <section id="studio" className="wrap studio">
           <div>
-            <Eyeline>Inside the studio</Eyeline>
-            <h2>
-              You’ll work
-              <br />
-              directly <em>with me.</em>
-            </h2>
+            <h2>You’ll work directly with me.</h2>
             <p className="studio-intro">
-              Victor came to me through an introduction. When someone passes
-              your name to a new customer, I want your website to make that
-              introduction count.
+              Victor Mobility found me through an introduction. When someone
+              asks for your link, I want them to see what you offer and know
+              how to reach you.
             </p>
             <p className="signature">Abhinay Kumar</p>
           </div>
