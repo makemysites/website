@@ -41,6 +41,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en-IN">
       <head>
+        {/* Chrome checks the incoming page's transition setting before external CSS can finish loading. */}
+        <style>{`@media (prefers-reduced-motion: no-preference) {
+          @view-transition { navigation: auto; }
+        }`}</style>
         <link
           rel="preload"
           as="font"
