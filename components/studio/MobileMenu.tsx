@@ -15,7 +15,7 @@ export function MobileMenu({ onPlanner }: { onPlanner: boolean }) {
         menu.querySelector("summary")?.focus();
       }
     };
-    const mq = window.matchMedia("(min-width:641px)");
+    const mq = window.matchMedia("(min-width:821px)");
     const wide = () => {
       if (mq.matches) menu.open = false;
     };
@@ -40,9 +40,14 @@ export function MobileMenu({ onPlanner }: { onPlanner: boolean }) {
           if (ref.current) ref.current.open = false;
         }}
       >
-        <a href="/#work">Client work</a>
-        <a href="/#studio">How I work</a>
-        <a href={onPlanner ? "#main-content" : "/brief"} aria-current={onPlanner ? "page" : undefined}>
+        <a href="/#work">Work</a>
+        <a href="/#services">Services</a>
+        <a href="/#studio">About</a>
+        <a href="/#faq">FAQ</a>
+        <a
+          href={onPlanner ? "#main-content" : "/brief"}
+          aria-current={onPlanner ? "page" : undefined}
+        >
           Website planner
         </a>
         <a href="#contact">Get in touch</a>

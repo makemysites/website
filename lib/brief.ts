@@ -17,11 +17,12 @@ export const stages = {
 } as const;
 export const goals = {
   enquire: {
+    pages: "Home, Services, Work samples, Contact",
     label: "Send an enquiry",
     flow: [
-      "What the business offers",
-      "A relevant example of the work",
-      "A short enquiry or WhatsApp conversation",
+      "Choose a service",
+      "See a relevant example",
+      "Send an enquiry by form or WhatsApp",
     ],
     decision:
       "Keep the contact action beside each service so a customer can ask about the one they have just seen.",
@@ -29,6 +30,7 @@ export const goals = {
       "Send one test enquiry from a phone and confirm that it reaches the right person.",
   },
   book: {
+    pages: "Home, Services, Availability, Booking confirmation",
     label: "Book a time",
     flow: [
       "Choose a service",
@@ -41,11 +43,12 @@ export const goals = {
       "Walk through booking, confirmation and rescheduling using a test appointment.",
   },
   visit: {
+    pages: "Home, What to expect, Hours and directions, Contact",
     label: "Visit a location",
     flow: [
-      "What to expect at the location",
-      "Opening hours and address",
-      "Directions or a call before visiting",
+      "See what the location offers",
+      "Check the opening hours and address",
+      "Get directions or call before visiting",
     ],
     decision:
       "Put the address, hours and directions together so people can make the decision from their phone.",
@@ -53,6 +56,8 @@ export const goals = {
       "Open the directions link on a phone and verify the pin, entrance and opening hours.",
   },
   shop: {
+    pages:
+      "Home, Catalogue, Product details, Cart, Checkout, Order confirmation",
     label: "Buy a product",
     flow: [
       "Explore the catalogue",
@@ -76,6 +81,11 @@ export function normalizeSite(raw: string): string | null {
     if (
       !["http:", "https:"].includes(url.protocol) ||
       !url.hostname.includes(".") ||
+      url.hostname
+        .split(".")
+        .some(
+          (part) => !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(part),
+        ) ||
       url.username ||
       url.password
     )

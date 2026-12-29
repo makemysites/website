@@ -1,37 +1,37 @@
-# The MakeMySites design
+# MakeMySites
 
-## Art direction
+## Design direction
 
-The homepage is the page someone opens after a personal introduction. “I build websites you can pass on.” identifies the service and the referral behind the visit. The hero offers a direct WhatsApp conversation and a link to real client work. Its orange printer opens a two-question website planner. On phones, the printer becomes a compact illustrated link.
+The smiling cobalt computer is the way into the website planner. Its cream screen, blue shell and small orange light connect the paper background, the primary action and the existing orange brief printer. The printer shows up where a visitor is ready to make a plan. Client sites occupy the first section after the introduction.
 
-## Palette and type
-
-| Token | Value | Use |
+| Element | Specification | Purpose |
 | --- | --- | --- |
-| Paper | `#F5F7FA` | Cool paper behind the ultramarine ink and lilac printer |
-| Ink | `#191922` | Headings and contact button |
-| Ultramarine | `#2939C5` | Main action, selected word, focus and footer |
-| Muted ink | `#51535C` | Supporting copy |
-| Rules | `#C9CDC8` | Dividers |
-| Tangerine | Around `#F76411` in the photograph | Printer body |
-| Lilac | Around `#C9B5F9` in the photograph | Image background. The receipt tray is `#E5DFFA`. |
+| Paper | #FBFAF5 | Quiet background for the blue computer and photography |
+| Text | #151517 and #48494D | Headings and readable supporting text |
+| Action | #263CED | Primary action, initials, links and focus |
+| Planner | #CDBAF7 and #D5C7FA | Orange printer and generated plan |
+| Headings | Instrument Sans, Instrument Serif Italic | Two-line lead with one contrasting phrase |
+| Details | DM Sans, Caveat and system monospace | Body, short handwritten notes and section labels |
 
-Use self-hosted DM Sans at 400 and 700. Cormorant Garamond Bold Italic gives one word in a heading the look of a printed invitation. Use large type and a single image to give the hero its shape. Keep customer instructions at reading size. Desktop uses a wide two-column spread. At 780px, stack the hero. At 640px, the navigation becomes a keyboard-operable Menu.
+Self-hosted fonts use the SIL Open Font License. The small Caveat file is a subset for the two handwritten annotations and signature. Keep the license notices under public/press-assets/fonts. Expand the subset if you change those phrases. The cover computer, city lights and glass backdrops are original generated art. The portfolio screens and printer illustration are from the original site. Keep screenshots accurate when updating project content.
 
-## What each section does
+## Code map
 
-| Surface | Copy and content | Action |
-| --- | --- | --- |
-| Header | MakeMySites wordmark, Client work, How I work, Website planner, Get in touch | Jump directly to work, a plan or the person |
-| Hero | The offer, Abhinay’s introduction and the orange printer | WhatsApp Abhinay, see client work or open the planner |
-| Work | Actual desktop and mobile screenshots of each client site, with the customer’s task | Open each case and try the live customer journey |
-| Studio | “You’ll work directly with me.” A short signed introduction and four questions | Check scope, costs, takeover and ownership |
-| Footer | “What should your website do?” Email and WhatsApp | Start with a name, an old site or a prototype |
-| Website planner | Two questions, optional details and a paper receipt. Show the result on request on phones. | Review, edit answers, copy, download, print or share |
-| Client case | One decision, a full-size mobile screenshot link and a three-step walkthrough | Try the real website and inspect the result |
+| Source | Responsibility |
+| --- | --- |
+| app/page.tsx | Personal introduction, services, process, planner invitation and answers |
+| app/work/[slug]/page.tsx | Static client pages, project narrative and client links |
+| app/brief/page.tsx | Planner introduction and fallback contacts |
+| components/studio/Artwork.tsx | Brand mark, responsive sources and project frames |
+| components/studio/Showcase.tsx | Computer, project list and screenshot viewer |
+| components/studio/BriefPrinter.tsx | Form and preview, validation, print, copy and export |
+| components/studio/Studio.tsx and MobileMenu.tsx | Shared navigation, disclosure controls and contacts |
+| lib/studio.ts and lib/brief.ts | Client data, contact destinations and planner content |
+| public/press-assets/studio.css | Styles, print layout and motion preferences, imported at build time |
+| app/layout.tsx | Local font preload, icons, metadata and structured data |
 
-Use a short press movement once, when the visitor reviews their brief. Respect reduced motion. Print only the receipt. Keep links and keyboard focus visible. Recheck 320px, 390px and a desktop width after typography changes.
+## Review checklist
 
-## Editing map
+Check the computer with Enter, the menu with Escape, and both project layouts with Tab. A service should open the right starting point. Saving a plan should never require an account or submitting personal details. A text download should include the same suggestions as the displayed plan. Confirm the printout is legible and a long website address wraps. Check every case on a phone and make sure the image zoom is reversible.
 
-`components/studio/Studio.tsx` owns the common header, footer and image treatment. Edit the homepage in `app/page.tsx`, client stories and contact details in `lib/studio.ts`, recommendations in `lib/brief.ts`, printer behaviour in `components/studio/BriefPrinter.tsx` and visual tokens in `public/press-assets/studio.css`.
+The website keeps its original Next.js App Router, route names, contact destinations, search metadata paths and sitemap. The separate outreach utility is outside this portfolio redesign.

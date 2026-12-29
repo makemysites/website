@@ -1,20 +1,9 @@
 import type { ReactNode } from "react";
-import { contact, email, type Project } from "@/lib/studio";
+import { contact, email } from "@/lib/studio";
+import { Brand, ChatIcon, Star, WhatsApp } from "./Artwork";
 import { MobileMenu } from "./MobileMenu";
-function Brand() {
-  return (
-    <a className="brand" href="/" aria-label="MakeMySites homepage">
-      <span className="logo-fold" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-      </span>
-      <span>
-        MakeMySites<span className="dot">.</span>
-      </span>
-    </a>
-  );
-}
+import { Mail } from "lucide-react";
+
 export function Faq({
   question,
   children,
@@ -28,78 +17,16 @@ export function Faq({
         {question}
         <i aria-hidden="true" />
       </summary>
-      <p>{children}</p>
+      <div>{children}</div>
     </details>
   );
 }
-const dimensions: Record<string, [number, number, number]> = {
-  "brief-printer": [1402, 1122, 700],
-  "victor-home": [1509, 728, 720],
-  "victor-fleet": [1509, 728, 720],
-  "taxccounts-home": [1512, 729, 720],
-};
-export function Picture({
-  name,
-  alt,
-  sizes,
-  eager = false,
-}: {
-  name: string;
-  alt: string;
-  sizes: string;
-  eager?: boolean;
-}) {
-  const [width, height, small] = dimensions[name];
-  const base = "/press-assets/" + name;
-  return (
-    <img
-      src={base + ".webp"}
-      srcSet={
-        base + "-small.webp " + small + "w, " + base + ".webp " + width + "w"
-      }
-      sizes={sizes}
-      width={width}
-      height={height}
-      loading={eager ? "eager" : "lazy"}
-      fetchPriority={eager ? "high" : undefined}
-      decoding="async"
-      alt={alt}
-    />
-  );
-}
-export function ProjectFrame({
-  project,
-  sizes,
-  eager = false,
-}: {
-  project: Project;
-  sizes: string;
-  eager?: boolean;
-}) {
-  return (
-    <div className="project-pair">
-      <div className="browser-sheet">
-        <Picture name={project.img} alt={project.alt} sizes={sizes} eager={eager} />
-      </div>
-      <div className="phone-sheet">
-        <img
-          src={project.mobileImage}
-          alt={project.mobileAlt}
-          width={project.mobileWidth}
-          height={project.mobileHeight}
-          loading={eager ? "eager" : "lazy"}
-          decoding="async"
-        />
-      </div>
-    </div>
-  );
-}
 export function StudioFrame({
-  kind,
   children,
+  kind,
 }: {
-  kind: string;
   children: ReactNode;
+  kind: string;
 }) {
   const onPlanner = kind === "printer-page";
   return (
@@ -107,40 +34,51 @@ export function StudioFrame({
       <a className="skip" href="#main-content">
         Skip to content
       </a>
-      <header>
-        <div className="wrap header-row">
-          <Brand />
-          <nav className="desk-nav" aria-label="Main">
-            <a href="/#work">Client work</a>
-            <a href="/#studio">How I work</a>
-            <a href={onPlanner ? "#main-content" : "/brief"} aria-current={onPlanner ? "page" : undefined}>
-              Website planner
-            </a>
-          </nav>
-          <a className="head-contact" href="#contact">
-            Get in touch
+      <header className="wrap bar">
+        <Brand />
+        <nav aria-label="Main" className="desk-nav">
+          <a href="/#work">Work</a>
+          <a href="/#services">Services</a>
+          <a href="/#studio">About</a>
+          <a
+            href={onPlanner ? "#main-content" : "/brief"}
+            aria-current={onPlanner ? "page" : undefined}
+          >
+            Website planner
           </a>
-          <MobileMenu onPlanner={onPlanner} />
-        </div>
+        </nav>
+        <a className="button head-contact" href="#contact">
+          <ChatIcon />
+          Let’s talk
+        </a>
+        <MobileMenu onPlanner={onPlanner} />
       </header>
       {children}
       <footer id="contact">
         <div className="wrap">
           <div className="footer-main">
             <div>
-              <h2>What should your website do?</h2>
+              <div className="micro">
+                <Star />
+                Get in touch
+              </div>
+              <h2>
+                Let’s <em>talk.</em>
+              </h2>
             </div>
-            <div className="footer-actions">
+            <div className="reach">
               <p>
-                Tell me what you sell and what you want customers to do next.
-                If you already have a site or prototype, send the link too.
+                Tell me about your business and what you’d like your website to
+                do. If you have a link, send it along.
               </p>
               <div className="actions">
-                <a className="button paper-btn" href={contact}>
+                <a className="button light" href={contact}>
+                  <WhatsApp />
                   WhatsApp Abhinay
                 </a>
-                <a className="text-link" href={"mailto:" + email}>
-                  Email Abhinay
+                <a className="button outline" href={"mailto:" + email}>
+                  <Mail size={19} aria-hidden="true" />
+                  Email me
                 </a>
               </div>
             </div>

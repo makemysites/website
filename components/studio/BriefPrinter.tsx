@@ -1,5 +1,6 @@
 "use client";
-import { useRef, useState, type FormEvent } from "react";
+import { Printer } from "lucide-react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { goals, stages, normalizeSite, signature } from "@/lib/brief";
 import { whatsapp } from "@/lib/studio";
 
@@ -49,6 +50,11 @@ export function BriefPrinter() {
   const form = useRef<HTMLFormElement>(null);
   const details = useRef<HTMLDetailsElement>(null);
   const urlField = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const key = new URLSearchParams(window.location.search).get("stage");
+    if (key && Object.prototype.hasOwnProperty.call(stages, key))
+      setStage(key as keyof typeof stages);
+  }, []);
   const current = goals[goal];
   const starting = stages[stage];
   const title = business.trim() || "Your website plan";
@@ -60,6 +66,9 @@ export function BriefPrinter() {
     "Starting point: " + starting.label,
     "Customer action: " + current.label,
     ...(siteUrl ? ["Existing link: " + siteUrl] : []),
+    "",
+    "Suggested pages",
+    current.pages,
     "",
     "What your customer will do",
     ...current.flow.map((v, i) => i + 1 + ". " + v),
@@ -79,7 +88,7 @@ export function BriefPrinter() {
     if (siteUrl !== null) return true;
     setError(true);
     if (details.current) details.current.open = true;
-    urlField.current?.focus();
+    requestAnimationFrame(() => urlField.current?.focus());
     return false;
   }
   function review(e: FormEvent) {
@@ -89,7 +98,9 @@ export function BriefPrinter() {
     requestAnimationFrame(() => {
       const receipt = sheet.current;
       if (!receipt) return;
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reduce = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
       receipt.focus({ preventScroll: true });
       receipt.parentElement?.scrollIntoView({
         block: "start",
@@ -110,8 +121,10 @@ export function BriefPrinter() {
     const selected = form.current?.querySelector<HTMLInputElement>(
       'input[name="stage"]:checked',
     );
-    selected?.focus({ preventScroll: true });
-    form.current?.scrollIntoView({ block: "start" });
+    requestAnimationFrame(() => {
+      selected?.focus({ preventScroll: true });
+      form.current?.scrollIntoView({ block: "start" });
+    });
   }
   async function copy() {
     if (!validate()) return;
@@ -148,7 +161,15 @@ export function BriefPrinter() {
   }
   return (
     <div className="workspace" data-reviewed={reviewed}>
-      <form ref={form} id="brief-form" onSubmit={review} onChange={() => setStatus("")}>
+      <form
+        ref={form}
+        id="brief-form"
+        onSubmit={review}
+        onChange={() => {
+          setStatus("");
+          setReviewed(false);
+        }}
+      >
         <ChoiceGroup
           name="stage"
           title="What do you need?"
@@ -168,7 +189,9 @@ export function BriefPrinter() {
         />
         <details className="optional-details" ref={details}>
           <summary>
-            {stage === "first" ? "Add your business name" : "Add a name or website link"}
+            {stage === "first"
+              ? "Add your business name"
+              : "Add a name or website link"}
             <small> (optional)</small>
           </summary>
           <div className="field">
@@ -204,16 +227,15 @@ export function BriefPrinter() {
               />
               {error && (
                 <p id="site-error" className="error" role="alert">
-                  Enter a web address such as yourbusiness.in, or leave this blank.
+                  Enter a web address such as yourbusiness.in, or leave this
+                  blank.
                 </p>
               )}
             </div>
           )}
         </details>
         <button className="button blue-btn" type="submit">
-          <span className="print-icon" aria-hidden="true">
-            <i />
-          </span>
+          <Printer aria-hidden="true" size={22} />
           See my website plan
         </button>
         <p className="privacy">
@@ -237,11 +259,9 @@ export function BriefPrinter() {
         >
           <div className="receipt-brand">
             MakeMySites.
-            <span className="print-icon" aria-hidden="true">
-              <i />
-            </span>
+            <Printer aria-hidden="true" size={22} />
           </div>
-          <p className="receipt-label">Website project plan</p>
+
           <h2 id="r-title">{title}</h2>
           <dl>
             <div>
@@ -259,6 +279,8 @@ export function BriefPrinter() {
               </div>
             )}
           </dl>
+          <h3>Suggested pages</h3>
+          <p>{current.pages}</p>
           <h3>What your customer will do</h3>
           <ol>
             {current.flow.map((line) => (
@@ -287,7 +309,7 @@ export function BriefPrinter() {
           </a>
           <button
             type="button"
-            className="button outline-btn"
+            className="button outline"
             onClick={() => {
               if (validate()) window.print();
             }}

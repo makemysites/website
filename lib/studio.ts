@@ -13,10 +13,10 @@ export function pageMeta(
   path: string,
 ): Metadata {
   const image = {
-    url: origin + "/press-assets/share.jpg?v=studio-2",
+    url: origin + "/press-assets/share.jpg?v=studio-3",
     width: 1200,
     height: 630,
-    alt: "MakeMySites and its orange website brief printer",
+    alt: "MakeMySites and a smiling blue desktop computer",
   };
   return {
     title,
@@ -51,10 +51,11 @@ export const projects = [
     mobileImage: "/press-assets/victor-mobile.webp",
     mobileWidth: 375,
     mobileHeight: 730,
-    mobileAlt: "Victor’s mobile fleet page with a Tata Nexon and its vehicle enquiry button.",
-    pitch: "Choose a vehicle and ask for a quote for that exact model.",
+    mobileAlt:
+      "Victor’s mobile fleet page with a Tata Nexon and its vehicle enquiry button.",
+    pitch: "A fleet page that remembers which car you picked.",
     summary:
-      "A visitor can explore transport services, filter the fleet and bring a specific vehicle into a conversation with Victor.",
+      "Someone booking corporate transport can filter the fleet and ask Victor for a quote on the exact vehicle they picked.",
     decision: "Keep the vehicle in the enquiry.",
     story:
       "Someone arranging transport might know they need a sedan or an electric vehicle before they know a model name. The fleet page lets them start with that choice. When they enquire, the next page carries the model with them.",
@@ -89,10 +90,11 @@ export const projects = [
     mobileImage: "/press-assets/tax-mobile.webp",
     mobileWidth: 390,
     mobileHeight: 759,
-    mobileAlt: "The TAXCCOUNTS mobile Services menu open to its list of countries.",
-    pitch: "Choose a country, find a tax service and request a consultation.",
+    mobileAlt:
+      "The TAXCCOUNTS mobile Services menu open to its list of countries.",
+    pitch: "Find the right tax service by choosing a country.",
     summary:
-      "A visitor can choose a country, find a relevant accounting or tax service and reach a consultation request.",
+      "A business owner can choose a country, find the accounting or tax service they need and book a consultation.",
     decision: "Choose the country first.",
     story:
       "A business owner might not know the formal name of a tax service. They usually know where their business operates. The services navigation gives them that starting point, with a consultation option when they want to talk.",
@@ -114,7 +116,7 @@ export const projects = [
     task: "https://www.taxccounts.com/contact",
     taskName: "See the consultation page",
     notes:
-      "The country-first navigation gives the service catalogue an understandable order. A separate consultation destination gives visitors another route when they are unsure which service to choose.",
+      "On a phone, the menu puts country names within reach. If you’re unsure which service fits, you can book a consultation without working through the entire catalogue.",
   },
 ] as const;
 export type Project = (typeof projects)[number];
